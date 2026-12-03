@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #26382d;
+}
+
+/* Navigation */
+header {
+    background: #164b35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #a8e6b5;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #164b35, #48a477);
+    color: white;
+    min-height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: white;
+    color: #164b35;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Hero Food Image */
+.hero-food {
+    position: absolute;
+    width: 300px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 50%;
+    right: 8%;
+    bottom: -40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Prediction Section */
+.container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.container h2 {
+    margin-bottom: 12px;
+}
+
+/* Food Images */
+.food-images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 28px 0;
+}
+
+.food-images img {
+    width: 140px;
+    height: 110px;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Prediction Form */
+.form-box {
+    background: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: left;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-top: 5px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #218653;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14683d;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.button-group {
+    display: flex;
+    align-items: end;
+}
+
+.message {
+    grid-column: 1 / -1;
+    margin-top: 5px;
+    color: #b3261e;
+}
+
+/* Prediction Results */
+.result-box {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+.result-card {
+    background: #eaf6ed;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.result-card p {
+    font-size: 25px;
+    color: #16804b;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#advice {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* About Section */
+.about {
+    background: #e4f1e7;
+    text-align: center;
+    padding: 45px 20px;
+    line-height: 1.8;
+}
+
+.about p {
+    max-width: 700px;
+    margin: 15px auto 0;
+}
+
+/* Footer */
+footer {
+    background: #164b35;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+/* Mobile View */
+@media (max-width: 700px) {
+
+    header {
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 8px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero-food {
+        position: static;
+        display: block;
+        width: 220px;
+        height: 150px;
+        margin: 25px auto -20px;
+    }
+
+    .form-box {
+        grid-template-columns: 1fr;
+    }
+
+    .food-images img {
+        width: 105px;
+        height: 85px;
+    }
+}

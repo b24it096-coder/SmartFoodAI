@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">🍃 Smart Food AI</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#predict">Prediction</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <h1>AI-Based Food Prediction</h1>
+            <h2>Predict Smarter. Waste Less.</h2>
+
+            <p>
+                Use Machine Learning to predict food demand
+                and reduce unnecessary food wastage.
+            </p>
+
+            <a href="#predict" class="main-btn">
+                Start Prediction
+            </a>
+        </div>
+
+        <img
+    class="hero-food"
+    src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Fresh_Chicken_Biryani_.jpg/960px-Fresh_Chicken_Biryani_.jpg"
+    alt="Chicken Biryani"
+>
+
+    </section>
+
+    <!-- Food Prediction Section -->
+    <section class="container" id="predict">
+
+        <h2>Food Demand Prediction</h2>
+
+        <p>Enter the details below to predict food demand.</p>
+
+        <!-- Food Images -->
+        <div class="food-images">
+
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400"
+                 alt="Veg Meals">
+
+            <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400"
+                 alt="Chicken Biryani">
+
+            <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400"
+                 alt="Idli">
+
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400"
+                 alt="Fried Rice">
+
+            <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400"
+                 alt="Dosa">
+
+        </div>
+
+        <!-- Input Form -->
+        <div class="form-box">
+
+            <div class="form-group">
+                <label>Select Day</label>
+                <select id="day">
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Food Item</label>
+                <select id="food">
+                    <option>Veg Meals</option>
+                    <option>Chicken Biryani</option>
+                    <option>Idli</option>
+                    <option>Fried Rice</option>
+                    <option>Dosa</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Expected Number of Customers</label>
+                <input type="number" id="customers"
+                       placeholder="Enter number of customers" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Food Price (₹)</label>
+                <input type="number" id="price"
+                       placeholder="Enter food price" min="0" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label>Special Event?</label>
+                <select id="event">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group button-group">
+                <button id="predictBtn" onclick="predictFood()">
+                    Predict Food Demand
+                </button>
+            </div>
+
+            <p id="message" class="message"></p>
+
+        </div>
+
+        <!-- Prediction Results -->
+        <div class="result-box" id="result" style="display: none;">
+
+            <h2>Prediction Results</h2>
+
+            <div class="result-card">
+                <h3>Predicted Food Demand</h3>
+                <p id="demand">-- portions</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Recommended Preparation Quantity</h3>
+                <p id="preparation">-- portions</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Food Preparation Advice</h3>
+                <p id="advice">
+                    Prediction advice will appear here.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About Our Project</h2>
+
+        <p>
+            Smart Food AI uses Machine Learning and
+            historical sales data to predict future food demand.
+            It helps businesses prepare the right quantity
+            of food, reduce wastage and save costs.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Smart Food AI | Machine Learning Project</p>
+        <p>Predict Demand • Reduce Waste • Save Costs</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

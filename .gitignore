@@ -1,0 +1,18 @@
+# Python
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+backend/node_modules/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Local database and logs
+*.log
+data/
