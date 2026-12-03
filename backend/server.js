@@ -8,8 +8,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Cloud configuration
+const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/SmartFoodAI";
+const ML_API_URL = process.env.ML_API_URL || "https://smartfoodai.onrender.com/predict";
+const PORT = process.env.PORT || 3000;
+
 // Connect to MongoDB
-mongoose.connect("mongodb://127.0.0.1:27017/SmartFoodAI")
+mongoose.connect(MONGO_URI)
     .then(() => console.log("MongoDB Connected Successfully"))
     .catch(err => console.log("MongoDB Error:", err));
 
@@ -38,15 +43,13 @@ app.get("/", (req, res) => {
 // Prediction Route
 app.post("/predict", async (req, res) => {
     try {
-        // Send input to Python ML API
         const mlResponse = await axios.post(
-            "http://127.0.0.1:5000/predict",
+            ML_API_URL,
             req.body
         );
 
         const result = mlResponse.data;
 
-        // Save prediction in MongoDB
         const record = new Prediction({
             ...req.body,
             predicted_demand: result.predicted_demand,
@@ -64,7 +67,7 @@ app.post("/predict", async (req, res) => {
     } catch (error) {
         console.log(error.message);
         res.status(500).json({
-            error: "Prediction failed. Check whether the ML API and MongoDB are running."
+            error: "Prediction failed. Check ML API and MongoDB connection."
         });
     }
 });
@@ -80,6 +83,6 @@ app.get("/history", async (req, res) => {
 });
 
 // Start Server
-app.listen(3000, () => {
-    console.log("Backend running at http://localhost:3000");
+app.listen(PORT, () => {
+    console.log(`Backend running on port ${PORT}`);
 });
