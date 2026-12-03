@@ -27,7 +27,7 @@ async function predictFood() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/predict",
+            "https://smartfoodai-backend-03m5.onrender.com/predict",
             {
                 method: "POST",
                 headers: {
